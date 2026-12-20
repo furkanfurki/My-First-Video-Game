@@ -18,9 +18,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody m_rigidbody;
     // private Animator m_animator;
 
-    public float walkSpeed = 5f;
+    public float moveSpeed = 5f;
     public float rotateSpeed = 5f;
-    public float jumpSpeed = 5f;
+    // public float jumpSpeed = 5f;
 
     // Eylem Haritasını kullanabilmem için önce OnEnable yönteminin etkinleştirilmesi lazım. Etkinleştirildiğinde, eylem haritasındaki tüm eylemler kullanılabilir.
     private void OnEnable()
@@ -59,10 +59,10 @@ public class PlayerController : MonoBehaviour
         WasReleasedThisFrame() düğmenin bırakıldığını algılar ve yalnızca bir kare boyunca çalışır.
         WasPressedThisFrame() fonksiyonu, düğmenin basılıp basılmadığını algılar ve yalnızca bir kare boyunca çalışır.
         IsPressed(), bir düğmenin basılı tutulması durumunda kullanılır ve birden fazla kare boyunca çalışabilir. */
-        if (m_jumpAction.WasPressedThisFrame())
+        /* if (m_jumpAction.WasPressedThisFrame())
         {
             Jump();
-        }
+        } */
         // transform.Translate(walkSpeed * Time.deltaTime * Vector3.forward);
     }
 
@@ -75,16 +75,16 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Walking();
+        Move();
         Rotating();
     }
 
-    private void Walking()
+    private void Move()
     {
         // m_animator.SetFloat("Speed", m_moveAmt.y);
         /* m_rigidbody.MovePosition kullanılarak hareket ettirilir. Karakter ileri geri hareket eder. Y ekseninde m.moveAmt değeri, walkSpeed ile çarpılır ve bu da 
         Time.deltaTime ile çarpılır. */
-        m_rigidbody.MovePosition(m_rigidbody.position + transform.forward * m_moveAmt.y * walkSpeed * Time.deltaTime);
+        m_rigidbody.MovePosition(m_rigidbody.position + transform.forward * m_moveAmt.y * moveSpeed * Time.deltaTime);
     }
 
     private void Rotating()

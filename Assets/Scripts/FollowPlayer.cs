@@ -3,7 +3,7 @@ using UnityEngine;
 public class FollowPlayer : MonoBehaviour
 {
     public GameObject player;
-    private Vector3 offset = new Vector3(8.566032f, 3.147349f, 4.982054f);
+    private Vector3 offset = new Vector3(0f, 6.517037f, -12.12941f);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
